@@ -62,7 +62,7 @@ public class PerceptronLayer implements Serializable {
             for (int i = 0; i < inputSize; i++) {
                 sum += weights[n][i] * input[i];
             }
-            outputs[n] = outputLayer ? sum : sigmoid(sum);
+            outputs[n] = sigmoid(sum);
         }
         return outputs.clone();
     }
@@ -72,7 +72,7 @@ public class PerceptronLayer implements Serializable {
         double[] deltas = new double[neuronCount];
 
         for (int n = 0; n < neuronCount; n++) {
-            double activationDerivative = outputLayer ? 1.0 : sigmoidDerivative(outputs[n]);
+            double activationDerivative = sigmoidDerivative(outputs[n]);
             deltas[n] = outputGradient[n] * activationDerivative;
         }
 
@@ -103,12 +103,7 @@ public class PerceptronLayer implements Serializable {
     public double[] accumulateGradients(double[] outputGradient) {
         double[] inputGradient = new double[inputSize];
         for (int n = 0; n < neuronCount; n++) {
-            double derivative;
-            if (outputLayer) {
-                derivative = 1.0;
-            } else {
-                derivative = outputs[n] * (1.0 - outputs[n]);
-            }
+            double derivative = outputs[n] * (1.0 - outputs[n]);
             double delta = outputGradient[n] * derivative;
             biasGradients[n] += delta;
             for (int i = 0; i < inputSize; i++) {

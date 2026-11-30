@@ -6,6 +6,8 @@ public class NeuralNetwork implements Serializable {
     private final FuzzyLayer fuzzyLayer;
     private final PerceptronLayer[] layers;
 
+    public DataNormalizer dataNormalizer;
+
     private double[][] learningLog;
 
     private final int[] layerSizes;
@@ -54,6 +56,7 @@ public class NeuralNetwork implements Serializable {
             }
         }
     }
+
     public double trainSample(double[] input, double[] expected, double learningRate) {
         double[] prediction = feedForward(input);
         if (expected.length != prediction.length) {
@@ -247,7 +250,7 @@ public class NeuralNetwork implements Serializable {
         }
     }
 
-    public double[][] getLearningLog(){
+    public double[][] getLearningLog() {
         return learningLog;
     }
 }
